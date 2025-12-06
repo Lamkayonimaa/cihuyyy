@@ -1,0 +1,172 @@
+/* RESET & FONT */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa; 
+    color: #202124; 
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+.header {
+    width: 100%;
+    padding: 20px 0 10px;
+    text-align: center;
+}
+.header h1 {
+    font-size: 28px;
+    font-weight: 400;
+    color: #4285f4; 
+    margin: 0;
+}
+.container {
+    width: 95%;
+    max-width: 600px;
+    padding: 20px 0;
+}
+
+/* === TAB MENU (SCROLL HORIZONTAL) === */
+.tab-container {
+    display: flex;
+    justify-content: flex-start;
+    width: 95%;
+    max-width: 600px;
+    border-bottom: 1px solid #dadce0;
+    margin-bottom: 30px; 
+    
+    overflow-x: scroll; /* Mengizinkan scroll horizontal */
+    -webkit-overflow-scrolling: touch; 
+    flex-wrap: nowrap; /* Mencegah item turun baris */
+    scrollbar-width: none; 
+}
+
+/* Menghilangkan scrollbar di Webkit */
+.tab-container::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    margin-right: 15px;
+    color: #5f6368; 
+    cursor: pointer;
+    font-size: 14px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-out; 
+    white-space: nowrap; 
+    flex-shrink: 0; 
+}
+.tab:hover {
+    color: #3c4043;
+}
+.tab.active {
+    color: #1a73e8; 
+    font-weight: 500;
+    border-bottom: 3px solid #1a73e8; 
+}
+.tab .material-icons {
+    font-size: 18px;
+    margin-right: 5px;
+}
+/* ==================================== */
+
+.description-text {
+    text-align: center;
+    color: #5f6368;
+    margin-bottom: 25px; 
+    font-size: 15px;
+}
+
+/* === INPUT GROUP DAN TOMBOL TEMPEL (PERBAIKAN TATA LETAK) === */
+.custom-input-group {
+    display: flex;
+    width: 100%;
+    margin-bottom: 15px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    background-color: white;
+    box-sizing: border-box; 
+}
+
+#urlInput {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    background: none;
+    font-size: 16px;
+    outline: none;
+}
+
+#pasteButton {
+    background: #007bff; 
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 0; 
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+    flex-shrink: 0; 
+}
+#pasteButton .material-icons {
+    font-size: 18px;
+    color: white;
+}
+#pasteButton:hover {
+    background: #0056b3;
+}
+
+
+/* === TOMBOL DOWNLOAD UTAMA (DI BARIS BARU) === */
+#mainDownloadButton {
+    width: 100%; 
+    background: #28a745; 
+    color: white;
+    padding: 15px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4); 
+    transition: background 0.2s, transform 0.1s;
+    margin-bottom: 30px; 
+}
+#mainDownloadButton .material-icons {
+    font-size: 22px;
+}
+#mainDownloadButton:hover {
+    background: #1e7e34;
+}
+#mainDownloadButton:active {
+    transform: scale(0.99);
+}
+
+
+/* RESULT SECTION */
+#result {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 1px 3px rgba(32, 33, 36, 0.1);
+    width: 100%; 
+    box-sizing: border-box;
+}
+.initial-message { /* ... */ }
+#result a { /* ... */ }
+#result a:hover { /* ... */ }
+#result video { /* ... */ }

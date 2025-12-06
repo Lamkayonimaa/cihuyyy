@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cihuyy Downloader</title></title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Download cuyy</h1>
+    </div>
+
+    <div class="tab-container">
+        <div class="tab active" data-platform="tiktok">
+            <span class="material-icons">audiotrack</span> TIKTOK
+        </div>
+        <div class="tab" data-platform="instagram">
+            <span class="material-icons">filter_b_and_w</span> INSTAGRAM
+        </div>
+        <div class="tab" data-platform="facebook">
+            <span class="material-icons">people</span> FACEBOOK
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <p class="description-text">
+            Tempelkan URL video publik dari platform yang kamu pilih di atas, lalu tekan Download.
+        </p>
+        
+        <div class="custom-input-group">
+            <input type="text" id="urlInput" placeholder="Tempel URL TIKTOK di sini" autofocus>
+            <button id="pasteButton" onclick="pasteLink()">
+                <span class="material-icons">content_paste</span> Tempel
+            </button>
+        </div>
+
+        <button id="mainDownloadButton" onclick="processDownload()">
+            <span class="material-icons">file_download</span> Download
+        </button>
+        <div id="result">
+            <p class="initial-message">Siap mendownload video dari TIKTOK.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Logika untuk mengganti Tab dan Placeholder
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab');
+            const initialPlatform = 'TIKTOK'; 
+            
+            document.getElementById('urlInput').placeholder = `Tempel URL ${initialPlatform} di sini...`;
+            document.querySelector('.initial-message').textContent = `Siap mendownload video dari ${initialPlatform}.`;
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const platformName = this.getAttribute('data-platform').toUpperCase();
+                    document.getElementById('urlInput').placeholder = `Tempel URL ${platformName} di sini...`;
+                    document.querySelector('.initial-message').textContent = `Siap mendownload video dari ${platformName}.`;
+                });
+            });
+        });
+
+        // === FUNGSI JAVASCRIPT UNTUK TOMBOL TEMPEL (PASTE) ===
+        async function pasteLink() {
+            try {
+                // Mencoba membaca dari clipboard
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    document.getElementById('urlInput').value = text;
+                } else {
+                    alert('Gagal membaca clipboard. Pastikan kamu mengizinkan akses clipboard.');
+                }
+            } catch (err) {
+                console.error('Failed to read clipboard contents: ', err);
+                alert('Akses clipboard ditolak. Silakan tempel link secara manual.');
+            }
+        }
+    </script>
+</body>
+</html>
